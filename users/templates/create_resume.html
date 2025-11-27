@@ -1,0 +1,440 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Resume - {{ template_name }}{% endblock %}
+
+{% block extra_head %}
+<style>
+.container{max-width:900px;margin:30px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.1);position:relative}
+.back-button{position:fixed;left:20px;top:80px;z-index:999;display:inline-flex;align-items:center;gap:6px;color:#004aad;text-decoration:none;font-weight:600;padding:8px 40px;border:1px solid #004aad;border-radius:6px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.15);transition:all 0.3s}
+.back-button:hover{background:#004aad;color:#fff;transform:translateX(-3px)}
+.back-button::before{content:"←";font-size:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:600}
+input,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+.full{grid-column:1/-1}
+.btn{background:#004aad;color:#fff;padding:10px 18px;border-radius:6px;border:none}
+.role{margin:10px 0}
+.role-options{display:inline-flex;gap:14px;align-items:center;margin-left:6px}
+.role-option{color:#000;text-decoration:none;font-weight:600}
+.role-option.active{color:#004aad}
+.skill-item{margin-bottom:0}
+.project-item{margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.project-item .project-title,.project-item .project-duration{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+.project-item .project-description{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+.internship-item{margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.internship-item .internship-title,.internship-item .internship-duration,.internship-item .internship-tech{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+.internship-item .internship-description{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+.experience-item{margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.experience-item .experience-designation,.experience-item .experience-duration{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+.experience-item .experience-description{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+.education-item{margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.education-item .edu-inst,.education-item .edu-year,.education-item .edu-marks{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+#skills-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+</style>
+{% endblock %}
+
+{% block content %}
+<a href="javascript:history.back()" class="back-button">Back</a>
+<div class="container">
+  <h2>{{ template_name }}</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="role">Role:
+      <span class="role-options">
+        <a href="?role=student" class="role-option {% if role == 'student' %}active{% endif %}">Student</a>
+        <span>|</span>
+        <a href="?role=professional" class="role-option {% if role == 'professional' %}active{% endif %}">Professional</a>
+      </span>
+    </div>
+    <div class="row">
+      <div>
+        <label>Full Name</label>
+        <input name="full_name" required />
+      </div>
+      <div>
+        <label>Email</label>
+        <input name="email" type="email" required />
+      </div>
+      <div>
+        <label>Phone</label>
+        <input name="phone" />
+      </div>
+      <div>
+        <label>Address</label>
+        <input name="address" />
+      </div>
+      <div class="full">
+        <label>Professional Summary</label>
+        <textarea name="summary" rows="3"></textarea>
+      </div>
+      <div class="full">
+        <label>Skills</label>
+        <div id="skills-container">
+          <div class="skill-item"><input type="text" class="skill-input" placeholder="e.g., Python" /></div>
+        </div>
+        <button type="button" id="add-skill" class="btn" style="background:#6c757d;margin-top:8px">+ Add</button>
+        <input type="hidden" name="skills" id="skills-hidden" />
+      </div>
+      {% if role == 'student' %}
+      <div class="full">
+        <label>Projects</label>
+        <div id="projects-container">
+          <div class="project-item">
+            <input type="text" class="project-title" placeholder="Project title" />
+            <input type="text" class="project-duration" placeholder="Duration (e.g., Jan 2024 - May 2024)" />
+            <textarea class="project-description" rows="3" placeholder="Describe your project..."></textarea>
+          </div>
+        </div>
+        <button type="button" id="add-project" class="btn" style="background:#6c757d;margin-top:8px">+ Add</button>
+        <input type="hidden" name="projects" id="projects-hidden" />
+      </div>
+      <div class="full">
+        <label>Internships</label>
+        <div id="internships-container">
+          <div class="internship-item">
+            <input type="text" class="internship-title" placeholder="Internship title / role" />
+            <input type="text" class="internship-duration" placeholder="Duration (e.g., Jun 2023 - Aug 2023)" />
+            <input type="text" class="internship-tech" placeholder="Tech stack (e.g., React, Node.js)" />
+            <textarea class="internship-description" rows="3" placeholder="Describe your internship..."></textarea>
+          </div>
+        </div>
+        <button type="button" id="add-internship" class="btn" style="background:#6c757d;margin-top:8px">+ Add</button>
+        <input type="hidden" name="internships" id="internships-hidden" />
+      </div>
+      <div class="full">
+        <label>Education</label>
+        <div id="education-container">
+          <div class="education-item">
+            <input type="text" class="edu-inst" placeholder="Name of institution" />
+            <input type="text" class="edu-year" placeholder="Year of passing" />
+            <input type="text" class="edu-marks" placeholder="Marks / CGPA" />
+          </div>
+        </div>
+        <button type="button" id="add-education" class="btn" style="background:#6c757d;margin-top:8px">+ Add</button>
+        <input type="hidden" name="education" id="education-hidden" />
+      </div>
+      <div class="full">
+        <label>Achievements</label>
+        <textarea name="achievements" rows="3"></textarea>
+      </div>
+      <div class="full">
+        <label>Hobbies (optional)</label>
+        <input name="hobbies" />
+      </div>
+      {% else %}
+      <div class="full">
+        <label>Experience</label>
+        <div id="experience-container">
+          <div class="experience-item">
+            <input type="text" class="experience-designation" placeholder="Job Title / Designation" />
+            <input type="text" class="experience-duration" placeholder="Duration (e.g., Jan 2020 - Dec 2022)" />
+            <textarea class="experience-description" rows="3" placeholder="Describe your role and achievements..."></textarea>
+          </div>
+        </div>
+        <button type="button" id="add-experience" class="btn" style="background:#6c757d;margin-top:8px">+ Add</button>
+        <input type="hidden" name="experience" id="experience-hidden" />
+      </div>
+      <div class="full">
+        <label>Certifications</label>
+        <textarea name="certifications" rows="3"></textarea>
+      </div>
+      <div class="full">
+        <label>Achievements</label>
+        <textarea name="prof_achievements" rows="3"></textarea>
+      </div>
+      {% endif %}
+      {% if template_key == 'bold-modern' or template_key == 'modern-professional' %}
+      <div class="full">
+        <label>Profile Photo (optional)</label>
+        <input type="file" name="photo" accept="image/*" />
+      </div>
+      {% endif %}
+    </div>
+    <div style="margin-top:16px">
+      <button class="btn" type="submit">Save & Continue</button>
+    </div>
+  </form>
+</div>
+<script>
+(function(){
+  var container = document.getElementById('skills-container');
+  var addBtn = document.getElementById('add-skill');
+  var hidden = document.getElementById('skills-hidden');
+  var form = container ? container.closest('form') : null;
+
+  function addSkillInput(value){
+    var div = document.createElement('div');
+    div.className = 'skill-item';
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'skill-input';
+    input.placeholder = 'e.g., Python';
+    if (value) input.value = value;
+    div.appendChild(input);
+    container.appendChild(div);
+  }
+
+  if (addBtn && container){
+    addBtn.addEventListener('click', function(){ addSkillInput(''); });
+  }
+
+  // Projects dynamic handling
+  var projContainer = document.getElementById('projects-container');
+  var addProjectBtn = document.getElementById('add-project');
+  var projectsHidden = document.getElementById('projects-hidden');
+
+  function addProjectItem(data){
+    var wrap = document.createElement('div');
+    wrap.className = 'project-item';
+
+    var title = document.createElement('input');
+    title.type = 'text';
+    title.className = 'project-title';
+    title.placeholder = 'Project title';
+
+    var duration = document.createElement('input');
+    duration.type = 'text';
+    duration.className = 'project-duration';
+    duration.placeholder = 'Duration (e.g., Jan 2024 - May 2024)';
+
+    var desc = document.createElement('textarea');
+    desc.className = 'project-description';
+    desc.rows = 3;
+    desc.placeholder = 'Describe your project...';
+
+    if (data){
+      if (data.title) title.value = data.title;
+      if (data.duration) duration.value = data.duration;
+      if (data.description) desc.value = data.description;
+    }
+
+    wrap.appendChild(title);
+    wrap.appendChild(duration);
+    wrap.appendChild(desc);
+    projContainer.appendChild(wrap);
+  }
+
+  if (addProjectBtn && projContainer){
+    addProjectBtn.addEventListener('click', function(){ addProjectItem(null); });
+  }
+
+  // Internships dynamic handling
+  var internContainer = document.getElementById('internships-container');
+  var addInternBtn = document.getElementById('add-internship');
+  var internshipsHidden = document.getElementById('internships-hidden');
+
+  function addInternshipItem(data){
+    var wrap = document.createElement('div');
+    wrap.className = 'internship-item';
+
+    var title = document.createElement('input');
+    title.type = 'text';
+    title.className = 'internship-title';
+    title.placeholder = 'Internship title / role';
+
+    var duration = document.createElement('input');
+    duration.type = 'text';
+    duration.className = 'internship-duration';
+    duration.placeholder = 'Duration (e.g., Jun 2023 - Aug 2023)';
+
+    var tech = document.createElement('input');
+    tech.type = 'text';
+    tech.className = 'internship-tech';
+    tech.placeholder = 'Tech stack (e.g., React, Node.js)';
+
+    var desc = document.createElement('textarea');
+    desc.className = 'internship-description';
+    desc.rows = 3;
+    desc.placeholder = 'Describe your internship...';
+
+    if (data){
+      if (data.title) title.value = data.title;
+      if (data.duration) duration.value = data.duration;
+      if (data.tech) tech.value = data.tech;
+      if (data.description) desc.value = data.description;
+    }
+
+    wrap.appendChild(title);
+    wrap.appendChild(duration);
+    wrap.appendChild(tech);
+    wrap.appendChild(desc);
+    internContainer.appendChild(wrap);
+  }
+
+  if (addInternBtn && internContainer){
+    addInternBtn.addEventListener('click', function(){ addInternshipItem(null); });
+  }
+
+  // Education dynamic handling
+  var eduContainer = document.getElementById('education-container');
+  var addEduBtn = document.getElementById('add-education');
+  var educationHidden = document.getElementById('education-hidden');
+
+  function addEducationItem(data){
+    var wrap = document.createElement('div');
+    wrap.className = 'education-item';
+
+    var inst = document.createElement('input');
+    inst.type = 'text';
+    inst.className = 'edu-inst';
+    inst.placeholder = 'Name of institution';
+
+    var year = document.createElement('input');
+    year.type = 'text';
+    year.className = 'edu-year';
+    year.placeholder = 'Year of passing';
+
+    var marks = document.createElement('input');
+    marks.type = 'text';
+    marks.className = 'edu-marks';
+    marks.placeholder = 'Marks / CGPA';
+
+    if (data){
+      if (data.institution) inst.value = data.institution;
+      if (data.year) year.value = data.year;
+      if (data.marks) marks.value = data.marks;
+    }
+
+    wrap.appendChild(inst);
+    wrap.appendChild(year);
+    wrap.appendChild(marks);
+    eduContainer.appendChild(wrap);
+  }
+
+  if (addEduBtn && eduContainer){
+    addEduBtn.addEventListener('click', function(){ addEducationItem(null); });
+  }
+
+  // Experience dynamic handling
+  var expContainer = document.getElementById('experience-container');
+  var addExpBtn = document.getElementById('add-experience');
+  var experienceHidden = document.getElementById('experience-hidden');
+
+  function addExperienceItem(data){
+    var wrap = document.createElement('div');
+    wrap.className = 'experience-item';
+
+    var designation = document.createElement('input');
+    designation.type = 'text';
+    designation.className = 'experience-designation';
+    designation.placeholder = 'Job Title / Designation';
+
+    var duration = document.createElement('input');
+    duration.type = 'text';
+    duration.className = 'experience-duration';
+    duration.placeholder = 'Duration (e.g., Jan 2020 - Dec 2022)';
+
+    var desc = document.createElement('textarea');
+    desc.className = 'experience-description';
+    desc.rows = 3;
+    desc.placeholder = 'Describe your role and achievements...';
+
+    if (data){
+      if (data.designation) designation.value = data.designation;
+      if (data.duration) duration.value = data.duration;
+      if (data.description) desc.value = data.description;
+    }
+
+    wrap.appendChild(designation);
+    wrap.appendChild(duration);
+    wrap.appendChild(desc);
+    expContainer.appendChild(wrap);
+  }
+
+  if (addExpBtn && expContainer){
+    addExpBtn.addEventListener('click', function(){ addExperienceItem(null); });
+  }
+
+  // Extend submit serialization
+  if (form){
+    form.addEventListener('submit', function(){
+      // Serialize projects
+      var projValues = [];
+      if (projContainer){
+        var items = projContainer.querySelectorAll('.project-item');
+        Array.prototype.forEach.call(items, function(item){
+          var t = (item.querySelector('.project-title')?.value || '').trim();
+          var d = (item.querySelector('.project-duration')?.value || '').trim();
+          var desc = (item.querySelector('.project-description')?.value || '').trim();
+          if (t || d || desc){
+            projValues.push({ title: t, duration: d, description: desc });
+          }
+        });
+      }
+      if (projectsHidden){
+        try { projectsHidden.value = JSON.stringify(projValues); }
+        catch(e){ projectsHidden.value = ''; }
+      }
+
+      // Serialize internships
+      var internValues = [];
+      if (internContainer){
+        var items = internContainer.querySelectorAll('.internship-item');
+        Array.prototype.forEach.call(items, function(item){
+          var t = (item.querySelector('.internship-title')?.value || '').trim();
+          var d = (item.querySelector('.internship-duration')?.value || '').trim();
+          var tech = (item.querySelector('.internship-tech')?.value || '').trim();
+          var desc = (item.querySelector('.internship-description')?.value || '').trim();
+          if (t || d || tech || desc){
+            internValues.push({ title: t, duration: d, tech: tech, description: desc });
+          }
+        });
+      }
+      if (internshipsHidden){
+        try { internshipsHidden.value = JSON.stringify(internValues); }
+        catch(e){ internshipsHidden.value = ''; }
+      }
+
+      // Serialize education
+      var eduValues = [];
+      if (eduContainer){
+        var items = eduContainer.querySelectorAll('.education-item');
+        Array.prototype.forEach.call(items, function(item){
+          var i = (item.querySelector('.edu-inst')?.value || '').trim();
+          var y = (item.querySelector('.edu-year')?.value || '').trim();
+          var m = (item.querySelector('.edu-marks')?.value || '').trim();
+          if (i || y || m){
+            eduValues.push({ institution: i, year: y, marks: m });
+          }
+        });
+      }
+      if (educationHidden){
+        try { educationHidden.value = JSON.stringify(eduValues); }
+        catch(e){ educationHidden.value = ''; }
+      }
+
+      // Serialize experience
+      var expValues = [];
+      if (expContainer){
+        var items = expContainer.querySelectorAll('.experience-item');
+        Array.prototype.forEach.call(items, function(item){
+          var d = (item.querySelector('.experience-designation')?.value || '').trim();
+          var dur = (item.querySelector('.experience-duration')?.value || '').trim();
+          var desc = (item.querySelector('.experience-description')?.value || '').trim();
+          if (d || dur || desc){
+            expValues.push({ designation: d, duration: dur, description: desc });
+          }
+        });
+      }
+      if (experienceHidden){
+        try { experienceHidden.value = JSON.stringify(expValues); }
+        catch(e){ experienceHidden.value = ''; }
+      }
+
+      // Serialize skills
+      if (container && hidden){
+        var skillValues = [];
+        var skillInputs = container.querySelectorAll('.skill-input');
+        Array.prototype.forEach.call(skillInputs, function(input){
+          var val = (input.value || '').trim();
+          if (val){
+            skillValues.push(val);
+          }
+        });
+        hidden.value = skillValues.join(', ');
+      }
+    });
+  }
+})();
+</script>
+{% endblock %}

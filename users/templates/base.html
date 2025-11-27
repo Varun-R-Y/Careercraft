@@ -1,0 +1,198 @@
+<!-- base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Portfolio Builder{% endblock %}</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif;}
+    body {background: #f5f7fa; color: #333; line-height: 1.6;}
+
+    /* Navbar */
+    nav {
+      background: #004aad;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav .logo {
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: bold;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #ffd700;
+    }
+
+    /* Global Login Modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 2000; }
+    .modal { background: #fff; width: 90%; max-width: 420px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; padding: 20px; }
+    .modal h3 { margin-bottom: 10px; color: #004aad; text-align: center; }
+    .modal .close { position: absolute; top: 10px; right: 12px; cursor: pointer; font-size: 20px; color: #666; }
+    .modal form label { display: block; margin: 8px 0 4px; font-weight: 600; }
+    .modal form input, .modal form select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; }
+    .modal .actions { display: flex; gap: 10px; margin-top: 14px; }
+    .modal .btn-primary { background:#004aad;color:#fff;padding:10px 18px;border-radius:6px;border:none; width: 100%; }
+    .error-message { transition: opacity 0.3s ease; }
+    #loginMessages { transition: opacity 0.3s ease; }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <!-- Navbar -->
+  {% include 'navbar.html' %}
+
+  <!-- Page-specific content -->
+  {% block content %}
+  {% endblock %}
+
+  <!-- Global Login Modal -->
+  <div id="globalLoginModal" class="modal-overlay">
+    <div class="modal">
+      <div class="close" id="globalLoginClose">✕</div>
+      <h3>Login</h3>
+      
+      {% if messages %}
+        <div id="loginMessages" style="margin-bottom: 15px;">
+          {% for message in messages %}
+            <div class="error-message" style="background: #fee; border: 1px solid #fcc; color: #c33; padding: 10px; border-radius: 5px; margin-bottom: 10px; font-size: 0.9rem;">
+              <strong>⚠️</strong> {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      
+      <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" id="loginNextField" value="">
+        <label>Login as</label>
+        <select name="role">
+          <option value="student">User</option>
+          <option value="admin">Admin</option>
+        </select>
+        <label>Username</label>
+        <input type="text" name="username" id="loginUsername" required />
+        <label>Password</label>
+        <input type="password" name="password" id="loginPassword" required />
+        <div class="actions">
+          <button class="btn-primary" type="submit">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var loginHref = "{% url 'login' %}";
+      var modal = document.getElementById('globalLoginModal');
+      var closeBtn = document.getElementById('globalLoginClose');
+      // Intercept all navbar Login clicks globally
+      var navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(function(a){
+        if (a.getAttribute('href') === loginHref) {
+          a.addEventListener('click', function(e){
+            e.preventDefault();
+            if (modal) { modal.style.display = 'flex'; }
+          });
+        }
+      });
+      // Close modal
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function(){ modal.style.display = 'none'; });
+      }
+      // Close when clicking outside modal box
+      if (modal) {
+        modal.addEventListener('click', function(e){
+          if (e.target === modal) { modal.style.display = 'none'; }
+        });
+      }
+      // Auto-open modal if ?login=1 is in URL
+      var urlParams = new URLSearchParams(window.location.search);
+      var hasLoginParam = urlParams.has('login');
+      var autoLoginModal = "{{ auto_login_modal|yesno:'true,false'|default:'false' }}";
+      var nextField = document.getElementById('loginNextField');
+      if (nextField) {
+        var nextValue = urlParams.get('next');
+        if (nextValue) {
+          nextField.value = nextValue;
+        }
+      }
+      if (modal && (hasLoginParam || autoLoginModal === 'true')) {
+        modal.style.display = 'flex';
+        // Clear form fields if there was an error
+        if (urlParams.get('error')) {
+          var usernameField = document.getElementById('loginUsername');
+          var passwordField = document.getElementById('loginPassword');
+          if (usernameField) usernameField.value = '';
+          if (passwordField) passwordField.value = '';
+          // Focus on username field
+          if (usernameField) usernameField.focus();
+        }
+      }
+      
+      // Clear messages after 5 seconds with fade out
+      var messagesDiv = document.getElementById('loginMessages');
+      if (messagesDiv) {
+        setTimeout(function(){
+          messagesDiv.style.transition = 'opacity 0.3s ease';
+          messagesDiv.style.opacity = '0';
+          setTimeout(function(){
+            messagesDiv.style.display = 'none';
+          }, 300);
+        }, 5000);
+      }
+      
+      // Utility to strip login-related params once we've shown modal
+      function clearAuthParams() {
+        var url = new URL(window.location);
+        var changed = false;
+        ['error', 'login', 'next'].forEach(function(param){
+          if (url.searchParams.has(param)) {
+            url.searchParams.delete(param);
+            changed = true;
+          }
+        });
+        if (changed) {
+          window.history.replaceState({}, '', url.pathname + (url.search ? ('?' + url.search) : '') + url.hash);
+        }
+      }
+
+      // Clear error parameter from URL after showing message
+      if (window.location.search.indexOf('error=') !== -1) {
+        clearAuthParams();
+      } else if (hasLoginParam) {
+        clearAuthParams();
+      }
+
+      // Force reload when navigating with browser back/forward to avoid stale auth screens
+      window.addEventListener('pageshow', function(event){
+        var navEntries = window.performance && window.performance.getEntriesByType
+          ? window.performance.getEntriesByType('navigation')
+          : [];
+        var cameFromHistory = event.persisted || (navEntries.length && navEntries[0].type === 'back_forward');
+        if (cameFromHistory) {
+          window.location.reload();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

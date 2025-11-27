@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Template - Admin{% endblock %}
+
+{% block extra_head %}
+<style>
+.wrap{max-width:600px;margin:40px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.1)}
+label{display:block;margin:8px 0 4px;font-weight:600}
+input,textarea{width:100%;padding:10px;border:1px solid #ced4da;border-radius:6px}
+.actions{margin-top:16px}
+.btn{background:#007bff;color:#fff;padding:10px 18px;border-radius:6px;border:none}
+.back{background:#6c757d}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <h2>Edit: {{ template.name }}</h2>
+  <form method="post">
+    {% csrf_token %}
+    <label>MS Word Template Name</label>
+    <input name="ms_word_name" value="{{ template.ms_word_name }}" />
+    <label>Description</label>
+    <textarea name="description" rows="4">{{ template.description }}</textarea>
+    <div class="actions">
+      <button class="btn" type="submit">Save</button>
+      <a href="{% url 'manage_templates' %}" class="btn back">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+

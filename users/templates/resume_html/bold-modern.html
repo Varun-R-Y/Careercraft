@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Bold Modern Resume - A4 Layout</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+
+        html, body {
+            width: 210mm;
+            margin: 0 auto;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+            margin: 0 auto;
+            padding: 0;
+            color: #333;
+            font-size: 10.5pt;
+            line-height: 1.5;
+        }
+
+        .resume-container {
+            max-width: 190mm;
+            width: 100%;
+            margin: auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .resume-container::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .left-column {
+            width: 32%;
+            float: left;
+            background: linear-gradient(180deg, #1a252f 0%, #2c3e50 100%);
+            color: #fff;
+            padding: 25px 20px;
+            box-sizing: border-box;
+        }
+
+        .right-column {
+            width: 68%;
+            float: right;
+            background: #fff;
+            padding: 25px 30px;
+            box-sizing: border-box;
+        }
+
+        .profile-pic {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-pic img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.3);
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .section {
+            margin-bottom: 22px;
+            page-break-inside: avoid;
+        }
+
+        .section h3 {
+            font-size: 11pt;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 6px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .contact-item {
+            display: flex;
+            margin-bottom: 8px;
+            font-size: 9.5pt;
+            align-items: flex-start;
+        }
+
+        .contact-item .label {
+            min-width: 70px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .contact-item .value {
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .contact-item .value a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+            font-size: 9.5pt;
+            margin: 0;
+        }
+
+        ul li {
+            margin-bottom: 6px;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        ul li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .skill {
+            margin-bottom: 12px;
+        }
+
+        .skill-name {
+            font-size: 9.5pt;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .bar {
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            height: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar div {
+            background: #ecf0f1;
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        h1 {
+            font-size: 24pt;
+            margin: 0 0 8px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        h2 {
+            font-size: 11pt;
+            color: #7f8c8d;
+            margin: 0 0 20px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-right {
+            margin-bottom: 22px;
+            page-break-inside: avoid;
+        }
+
+        .section-right h3 {
+            font-size: 12pt;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #004aad;
+            padding-bottom: 6px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .section-right p {
+            font-size: 10pt;
+            line-height: 1.6;
+            margin: 0;
+            text-align: justify;
+        }
+
+        .edu-item, .work-item, .project-item, .internship-item {
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .edu-item:last-child, .work-item:last-child, .project-item:last-child, .internship-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .edu-title, .work-title, .project-title, .internship-title {
+            font-size: 11pt;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .edu-duration, .work-sub, .work-duration, .project-duration, .internship-duration {
+            font-size: 9pt;
+            color: #7f8c8d;
+            margin-bottom: 6px;
+            font-style: italic;
+        }
+
+        .internship-tech {
+            font-size: 9.5pt;
+            color: #004aad;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .edu-desc, .work-desc, .project-desc, .internship-desc {
+            font-size: 10pt;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .achievements-content {
+            font-size: 10pt;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .achievements-content ul {
+            list-style: disc;
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+
+        .achievements-content ul li {
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        .achievements-content ul li:before {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+            .resume-container {
+                box-shadow: none;
+                overflow: hidden;
+            }
+            .left-column, .right-column {
+                float: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <div class="left-column">
+            {% if data.photo_b64 %}
+            <div class="profile-pic">
+                <img src="data:image/jpeg;base64,{{ data.photo_b64 }}" alt="Profile Picture" />
+            </div>
+            {% endif %}
+            <div class="section">
+                <h3>Contact</h3>
+                {% if data.phone %}
+                <div class="contact-item">
+                    <div class="label">Phone:</div>
+                    <div class="value">{{ data.phone }}</div>
+                </div>
+                {% endif %}
+                {% if data.email %}
+                <div class="contact-item">
+                    <div class="label">Email:</div>
+                    <div class="value"><a href="mailto:{{ data.email }}">{{ data.email }}</a></div>
+                </div>
+                {% endif %}
+                {% if data.address %}
+                <div class="contact-item">
+                    <div class="label">Address:</div>
+                    <div class="value">{{ data.address }}</div>
+                </div>
+                {% endif %}
+            </div>
+            {% if hobbies_list %}
+            <div class="section">
+                <h3>Hobbies</h3>
+                <ul>
+                    {% for hobby in hobbies_list %}
+                        <li>{{ hobby }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+            {% if skills_list %}
+            <div class="section">
+                <h3>Skills</h3>
+                {% for skill in skills_list %}
+                <div class="skill">
+                    <div class="skill-name">{{ skill }}</div>
+                    <div class="bar"><div style="width:100%"></div></div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="right-column">
+            <h1>{{ data.full_name }}</h1>
+            <h2>{{ data.role|title }}</h2>
+            
+            {% if data.summary %}
+            <div class="section-right">
+                <h3>Profile</h3>
+                <p>{{ data.summary }}</p>
+            </div>
+            {% endif %}
+
+            {% if data.role == 'student' %}
+                {% if education_items %}
+                <div class="section-right">
+                    <h3>Education</h3>
+                    {% for e in education_items %}
+                    <div class="edu-item">
+                        <div class="edu-title">{{ e.institution }}{% if e.year %} - {{ e.year }}{% endif %}</div>
+                        {% if e.marks %}
+                        <div class="edu-desc"><strong>Marks/CGPA:</strong> {{ e.marks }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% elif data.education %}
+                <div class="section-right">
+                    <h3>Education</h3>
+                    <div class="edu-item">
+                        <div class="edu-desc">{{ data.education }}</div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if internships_items %}
+                <div class="section-right">
+                    <h3>Internships</h3>
+                    {% for i in internships_items %}
+                    <div class="internship-item">
+                        <div class="internship-title">{{ i.title }}</div>
+                        {% if i.duration %}
+                        <div class="internship-duration">{{ i.duration }}</div>
+                        {% endif %}
+                        {% if i.tech %}
+                        <div class="internship-tech">Technologies: {{ i.tech }}</div>
+                        {% endif %}
+                        {% if i.description %}
+                        <div class="internship-desc">{{ i.description }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% elif data.internships and data.internships != '[]' %}
+                <div class="section-right">
+                    <h3>Internships</h3>
+                    <div class="internship-item">
+                        <div class="internship-desc">{{ data.internships }}</div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if projects_items %}
+                <div class="section-right">
+                    <h3>Projects</h3>
+                    {% for p in projects_items %}
+                    <div class="project-item">
+                        <div class="project-title">{{ p.title }}</div>
+                        {% if p.duration %}
+                        <div class="project-duration">{{ p.duration }}</div>
+                        {% endif %}
+                        {% if p.description %}
+                        <div class="project-desc">{{ p.description }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% elif data.projects and data.projects != '[]' %}
+                <div class="section-right">
+                    <h3>Projects</h3>
+                    <div class="project-item">
+                        <div class="project-desc">{{ data.projects }}</div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if data.achievements %}
+                <div class="section-right">
+                    <h3>Achievements</h3>
+                    <div class="achievements-content">
+                        {% if data.achievements|length > 0 %}
+                            {% if '\n' in data.achievements or '•' in data.achievements or '-' in data.achievements %}
+                                {{ data.achievements|linebreaks }}
+                            {% else %}
+                                <ul>
+                                    <li>{{ data.achievements }}</li>
+                                </ul>
+                            {% endif %}
+                        {% else %}
+                            {{ data.achievements }}
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            {% else %}
+                {% if experience_items %}
+                <div class="section-right">
+                    <h3>Work Experience</h3>
+                    {% for exp in experience_items %}
+                    <div class="work-item">
+                        <div class="work-title">{{ exp.designation }}</div>
+                        {% if exp.duration %}
+                        <div class="work-duration">{{ exp.duration }}</div>
+                        {% endif %}
+                        {% if exp.description %}
+                        <div class="work-desc">{{ exp.description|linebreaks }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% elif data.experience and data.experience != '[]' %}
+                <div class="section-right">
+                    <h3>Work Experience</h3>
+                    <div class="work-item">
+                        <div class="work-desc">{{ data.experience|linebreaks }}</div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if data.certifications %}
+                <div class="section-right">
+                    <h3>Certifications</h3>
+                    <div class="work-item">
+                        <div class="work-desc">{{ data.certifications|linebreaks }}</div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if data.prof_achievements %}
+                <div class="section-right">
+                    <h3>Achievements</h3>
+                    <div class="achievements-content">
+                        {% if data.prof_achievements|length > 0 %}
+                            {% if '\n' in data.prof_achievements or '•' in data.prof_achievements or '-' in data.prof_achievements %}
+                                {{ data.prof_achievements|linebreaks }}
+                            {% else %}
+                                <ul>
+                                    <li>{{ data.prof_achievements }}</li>
+                                </ul>
+                            {% endif %}
+                        {% else %}
+                            {{ data.prof_achievements }}
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

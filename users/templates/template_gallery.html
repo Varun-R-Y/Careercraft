@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Templates - PortfolioBuilder{% endblock %}
+
+{% block extra_head %}
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px auto;max-width:1100px}
+.card{background:#fff;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.1);padding:18px;text-align:center}
+.btn{background:#004aad;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;display:inline-block}
+.role-toggle{margin:10px 0}
+select{padding:8px;border-radius:6px;border:1px solid #ddd}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="grid">
+  {% if db_templates %}
+    {% for t in db_templates %}
+    <div class="card">
+      <h3>{{ t.name }}</h3>
+      <p style="min-height:40px;color:#666">{{ t.description }}</p>
+      <div class="role-toggle">
+        <label>Role:</label>
+        <select onchange="window.location.href='{% url 'create_resume_db' 0 %}'.replace('0','{{ t.id }}')+'?role='+this.value">
+          <option value="student">Student</option>
+          <option value="professional">Professional</option>
+        </select>
+      </div>
+      <a class="btn" href="{% url 'create_resume_db' t.id %}">Create</a>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="card">
+      <h3>No templates configured</h3>
+      <p>Please ask Admin to add the five MS Word templates.</p>
+    </div>
+  {% endif %}
+</div>
+
+<div class="grid" style="margin-top:20px">
+  {% if db_templates %}
+    {% for t in db_templates %}
+    <div class="card">
+      <h3>{{ t.name }}</h3>
+      <p style="min-height:40px;color:#666">{{ t.description }}</p>
+      <div class="role-toggle">
+        <label>Role:</label>
+        <select onchange="window.location.href='{% url 'create_resume_db' 0 %}'.replace('0','{{ t.id }}')+'?role='+this.value">
+          <option value="student">Student</option>
+          <option value="professional">Professional</option>
+        </select>
+      </div>
+      <a class="btn" href="{% url 'create_resume_db' t.id %}">Create</a>
+    </div>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}
+

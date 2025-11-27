@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm Delete User{% endblock %}
+
+{% block extra_head %}
+<style>
+  .confirm-container {
+    max-width: 500px;
+    margin: 80px auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 18px rgba(0,0,0,0.09);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .confirm-icon {
+    font-size: 3.7rem;
+    color: #356adc;
+    margin-bottom: 10px;
+  }
+  .danger {
+    color: #dc3545;
+    font-weight: 700;
+  }
+  .btn-group {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+  .btn-cancel {
+    background: #356adc;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .btn-cancel:hover {
+    background: #28408d;
+  }
+  .btn-delete {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .btn-delete:hover {
+    background: #b92d3a;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="confirm-container">
+  <div class="confirm-icon">⚠️</div>
+  <h2 class="danger">Confirm Delete User</h2>
+  <p>Are you sure you want to <span class="danger">permanently delete</span> user:<br>
+     <span style="color:#003366; font-weight:600; font-size:1.2rem;">{{ user.username }}</span>?</p>
+  <p>This action cannot be undone, and all data associated with this user will be removed.</p>
+  <form method="post" style="margin-top:24px;">
+    {% csrf_token %}
+    <div class="btn-group">
+      <a href="{% url 'manage_users' %}" class="btn-cancel">Cancel</a>
+      <button type="submit" class="btn-delete">Yes, Delete</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Simple Professional Resume - A4 Layout</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+
+        html, body {
+            width: 210mm;
+            margin: 0 auto;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0 auto;
+            background: #fff;
+            color: #333;
+            font-size: 10.5pt;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 190mm;
+            margin: 0 auto;
+            padding: 12mm;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        header {
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 8mm;
+            margin-bottom: 12mm;
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .name {
+            font-size: 24pt;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .title {
+            font-size: 11pt;
+            text-transform: uppercase;
+            color: #7f8c8d;
+            margin-top: 6px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .main {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .main::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .left {
+            width: 32%;
+            float: left;
+            border-right: 2px solid #e8e8e8;
+            padding-right: 12mm;
+            box-sizing: border-box;
+        }
+
+        .right {
+            width: 68%;
+            float: right;
+            padding-left: 12mm;
+            box-sizing: border-box;
+        }
+
+        .section {
+            margin-bottom: 14mm;
+            page-break-inside: avoid;
+        }
+
+        .section h2 {
+            font-size: 11pt;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 4mm;
+            margin-bottom: 8mm;
+            color: #2c3e50;
+            letter-spacing: 1px;
+        }
+
+        .section p {
+            margin-bottom: 8mm;
+            text-align: justify;
+            font-size: 10pt;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .section ul {
+            padding-left: 22px;
+            margin-top: 6px;
+            margin-bottom: 0;
+        }
+
+        .section ul li {
+            margin-bottom: 6px;
+            font-size: 10pt;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .left .section p, .left .section ul li {
+            font-size: 9.5pt;
+        }
+
+        .right .section p, .right .section ul li {
+            font-size: 10pt;
+        }
+
+        .experience-item, .project-item, .internship-item, .education-item {
+            margin-bottom: 14mm;
+            padding-bottom: 10mm;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .experience-item:last-child, .project-item:last-child, .internship-item:last-child, .education-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .experience-title, .project-title, .internship-title, .education-title {
+            font-size: 11.5pt;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 4mm;
+        }
+
+        .experience-duration, .project-duration, .internship-duration, .education-duration {
+            font-size: 9.5pt;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 6mm;
+        }
+
+        .experience-desc, .project-desc, .internship-desc, .education-desc {
+            font-size: 10pt;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .contact-info {
+            font-size: 9.5pt;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+            .section h2 {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .left,
+            .right {
+                float: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <div class="name">{{ data.full_name }}</div>
+                <div class="title">{{ data.role|title }}</div>
+            </div>
+        </header>
+
+        <div class="main">
+            <div class="left">
+                <div class="section">
+                    <h2>Contact</h2>
+                    <div class="contact-info">
+                        {% if data.phone %}<p style="margin-bottom: 6mm;">{{ data.phone }}</p>{% endif %}
+                        {% if data.email %}<p style="margin-bottom: 6mm;">{{ data.email }}</p>{% endif %}
+                        {% if data.address %}<p>{{ data.address }}</p>{% endif %}
+                    </div>
+                </div>
+
+                {% if data.role == 'student' %}
+                    {% if education_items %}
+                    <div class="section">
+                        <h2>Education</h2>
+                        {% for e in education_items %}
+                        <div class="education-item">
+                            <div class="education-title">{{ e.institution }}</div>
+                            {% if e.year %}
+                            <div class="education-duration">{{ e.year }}</div>
+                            {% endif %}
+                            {% if e.marks %}
+                            <div class="education-desc"><strong>Marks/CGPA:</strong> {{ e.marks }}</div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% elif data.education and data.education != '[]' %}
+                    <div class="section">
+                        <h2>Education</h2>
+                        <p>{{ data.education|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    {% if data.education and data.education != '[]' %}
+                    <div class="section">
+                        <h2>Education</h2>
+                        <p>{{ data.education|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+                {% endif %}
+
+                {% if skills_list %}
+                <div class="section">
+                    <h2>Technical Skills</h2>
+                    <ul>
+                        {% for skill in skills_list %}<li>{{ skill }}</li>{% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if data.role == 'student' %}
+                    {% if data.achievements %}
+                    <div class="section">
+                        <h2>Achievements</h2>
+                        <p>{{ data.achievements|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    {% if data.prof_achievements %}
+                    <div class="section">
+                        <h2>Achievements</h2>
+                        <p>{{ data.prof_achievements|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+
+            <div class="right">
+                {% if data.summary %}
+                <div class="section">
+                    <h2>Summary</h2>
+                    <p>{{ data.summary }}</p>
+                </div>
+                {% endif %}
+
+                {% if data.role == 'student' %}
+                    {% if internships_items %}
+                    <div class="section">
+                        <h2>Internships</h2>
+                        {% for i in internships_items %}
+                        <div class="internship-item">
+                            <div class="internship-title">{{ i.title }}</div>
+                            {% if i.duration %}
+                            <div class="internship-duration">{{ i.duration }}</div>
+                            {% endif %}
+                            {% if i.tech %}
+                            <div class="internship-desc"><strong>Technologies:</strong> {{ i.tech }}</div>
+                            {% endif %}
+                            {% if i.description %}
+                            <div class="internship-desc">{{ i.description|linebreaks }}</div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% elif data.internships and data.internships != '[]' %}
+                    <div class="section">
+                        <h2>Internships</h2>
+                        <p>{{ data.internships|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if projects_items %}
+                    <div class="section">
+                        <h2>Projects</h2>
+                        {% for p in projects_items %}
+                        <div class="project-item">
+                            <div class="project-title">{{ p.title }}</div>
+                            {% if p.duration %}
+                            <div class="project-duration">{{ p.duration }}</div>
+                            {% endif %}
+                            {% if p.description %}
+                            <div class="project-desc">{{ p.description|linebreaks }}</div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% elif data.projects and data.projects != '[]' %}
+                    <div class="section">
+                        <h2>Projects</h2>
+                        <p>{{ data.projects|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    {% if experience_items %}
+                    <div class="section">
+                        <h2>Professional Experience</h2>
+                        {% for exp in experience_items %}
+                        <div class="experience-item">
+                            <div class="experience-title">{{ exp.designation }}</div>
+                            {% if exp.duration %}
+                            <div class="experience-duration">{{ exp.duration }}</div>
+                            {% endif %}
+                            {% if exp.description %}
+                            <div class="experience-desc">{{ exp.description|linebreaks }}</div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% elif data.experience and data.experience != '[]' %}
+                    <div class="section">
+                        <h2>Professional Experience</h2>
+                        <p>{{ data.experience|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if data.certifications %}
+                    <div class="section">
+                        <h2>Certifications</h2>
+                        <p>{{ data.certifications|linebreaks }}</p>
+                    </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

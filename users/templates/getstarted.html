@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}Get Started - Portfolio Builder{% endblock %}
+
+{% block extra_head %}
+<style>
+  body {
+    background: linear-gradient(120deg,#636361,#e8f2fd);
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    
+  
+  }
+  .container {
+      max-width: 500px;
+      margin: 60px auto;
+      padding: 30px 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #0077cc;
+    }
+
+    .form-group {
+      margin-bottom: 15px ;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 150px 12px ;
+      background-color: #0077cc;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background-color: #005fa3;
+    }
+
+    .extra-link {
+      text-align: center;
+      margin-top: 15px 30;
+      font-size: 14px;
+    }
+
+    .extra-link a {
+      color: #0077cc;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .extra-link a:hover {
+      text-decoration: underline;
+    }
+
+    .error-message {
+      color: #dc3545;
+      font-size: 0.875rem;
+      margin-top: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus {
+      border-color: #0077cc;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(0, 119, 204, 0.2);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>Get Started</h2>
+  <form method="post" action="{% url 'getstarted' %}">
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="{{ form.username.id_for_label }}">Username</label>
+      {{ form.username }}
+      {% if form.username.errors %}
+        <div class="error-message">{{ form.username.errors.0 }}</div>
+      {% endif %}
+    </div>
+    <div class="form-group">
+      <label for="{{ form.email.id_for_label }}">Email</label>
+      {{ form.email }}
+      {% if form.email.errors %}
+        <div class="error-message">{{ form.email.errors.0 }}</div>
+      {% endif %}
+    </div>
+    <div class="form-group">
+      <label for="{{ form.password1.id_for_label }}">Password</label>
+      {{ form.password1 }}
+      {% if form.password1.errors %}
+        <div class="error-message">{{ form.password1.errors.0 }}</div>
+      {% endif %}
+    </div>
+    <div class="form-group">
+      <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+      {{ form.password2 }}
+      {% if form.password2.errors %}
+        <div class="error-message">{{ form.password2.errors.0 }}</div>
+      {% endif %}
+    </div>
+    <button type="submit" class="btn">Register</button>
+  </form>
+  <div class="extra-link">
+    <p>Already have an account? <a href="{% url 'login' %}" id="openLoginModal">Login</a></p>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var link = document.getElementById('openLoginModal');
+    var modal = document.getElementById('globalLoginModal');
+    if (link && modal) {
+      link.addEventListener('click', function(e){
+        e.preventDefault();
+        modal.style.display = 'flex';
+      });
+    }
+  })();
+</script>
+{% endblock %}

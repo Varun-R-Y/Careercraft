@@ -1,0 +1,16 @@
+<!-- navbar.html -->
+<nav>
+  <div class="logo">CareerCraft</div>
+  <ul>
+    <li><a href="{% url 'index' %}">Home</a></li>
+    {% if user.is_authenticated %}
+      <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+      <li><a href="{% url 'logout' %}">Logout</a></li>
+    {% else %}
+      <li><a href="{% url 'login' %}">Login</a></li>
+      <li><a href="{% url 'getstarted' %}">Get Started</a></li>
+    {% endif %}
+    <li><a href="{% url 'index' %}#about">About Us</a></li>
+    <li><a href="{% url 'index' %}#contact">Contact</a></li>
+  </ul>
+</nav>
