@@ -1,97 +1,85 @@
+⚙️ Installation & Setup Guide
 
-Installation & Setup Guide
+Follow the steps below to run CareerCraft on your local machine.
 
-Follow the steps below to run "CareerCraft" on your local machine.
+1. Install Python
 
-1. Install Python**
-
-Make sure **Python 3.8+** is installed.
-Download from: [https://www.python.org/downloads/](https://www.python.org/downloads/)
+Make sure Python 3.8+ is installed.
+Download from: https://www.python.org/downloads/
 
 Verify installation:
 
------bash-------
-
 python --version
-------------------------
 
-2. Install Django**
+2. Create a Virtual Environment (Recommended)
 
-If Django is not already installed, use:
+Before installing Django, create and activate a virtual environment for clean project isolation.
 
-```bash
+Windows
+python -m venv venv
+venv\Scripts\activate
+
+Mac / Linux
+python3 -m venv venv
+source venv/bin/activate
+
+
+When activated, your terminal should show:
+
+(venv)
+
+3. Install Django
+
+Inside the virtual environment, install Django:
+
 pip install django
-```
 
----
+4. Clone or Download the Project
 
- 3. Clone or Download the Project**
+Ensure that your main project folder is named:
 
-Ensure that the main project folder is named:
-
-```
 resume_app
-```
+
 
 If cloning from GitHub:
 
-```bash
-git clone https://github.com/your-username/CareerCraft.git
-```
+git clone https://github.com/Varun-R-Y/Careercraft.git
 
-Rename folder if needed:
 
-```bash
-mv CareerCraft resume_app
-```
+Rename folder if required:
 
-Navigate into the folder:
+mv Careercraft resume_app
 
-```bash
+
+Navigate into the project directory:
+
 cd resume_app
-```
-
----
-
- 4. Install Required Dependencies
-
-If a `requirements.txt` file exists:
-
-```bash
-pip install -r requirements.txt
-```
-
----
 
 5. Apply Migrations
 
-```bash
-python manage.py migrate
-```
+Before starting the server, apply database migrations:
 
----
+python manage.py migrate
+
 6. Run the Development Server
 
-```bash
+Start the Django development server:
+
 python manage.py runserver
-```
 
-The project will run at:
 
-👉 [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+The project will be available at:
 
----
+👉 http://127.0.0.1:8000/
 
 7. Admin Panel Login
 
-You can directly log in using the admin credentials:
+Use the default admin credentials:
 
-```
 Username: Admin
 Password: Admin
-```
 
-Admin panel URL:
 
-👉 [http://127.0.0.1:8000/admin](http://127.0.0.1:8000/admin)
+Access the admin dashboard at:
 
+👉 http://127.0.0.1:8000/admin
