@@ -15,11 +15,11 @@ python --version
 
 Before installing Django, create and activate a virtual environment for clean project isolation.
 
-Windows
+Windows:
 python -m venv venv
 venv\Scripts\activate
 
-Mac / Linux
+Mac / Linux:
 python3 -m venv venv
 source venv/bin/activate
 
